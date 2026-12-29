@@ -4,12 +4,22 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { CheckCircle2, ArrowRight, MapPin, Award, Users } from 'lucide-react';
 import PageBanner from '@/components/PageBanner';
+import Breadcrumbs from '@/components/Breadcrumbs';
 import { companyInfo } from '@/data/siteData';
 
 export const metadata: Metadata = {
-  title: `About Us | ${companyInfo.name}`,
+  title: 'About Us | GEDA Registered Solar EPC in Anand',
   description:
-    'Learn about Panchamrut Solar Energy — a trusted rooftop solar EPC company in Anand, Gujarat serving residential, commercial, industrial, and institutional clients.',
+    'Learn about Panchamrut Solar Energy — a GEDA registered rooftop solar EPC company in Anand, Gujarat serving residential, commercial, industrial, and institutional clients since 2019.',
+  alternates: {
+    canonical: '/about',
+  },
+  openGraph: {
+    title: `About Us | ${companyInfo.name}`,
+    description:
+      'GEDA registered rooftop solar EPC in Anand, Gujarat serving homes, businesses, factories, and hospitals since 2019.',
+    url: '/about',
+  },
 };
 
 export default function About() {
@@ -22,7 +32,8 @@ export default function About() {
       />
 
       {/* Intro */}
-      <section className="py-16 lg:py-20 px-4 max-w-7xl mx-auto">
+      <section className="py-12 lg:py-16 px-4 max-w-7xl mx-auto">
+        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About Us' }]} />
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             <h2 className="text-3xl md:text-4xl font-extrabold text-[var(--color-brand-navy)] leading-tight">

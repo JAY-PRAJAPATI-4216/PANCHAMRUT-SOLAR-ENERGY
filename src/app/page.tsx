@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import type { Metadata } from 'next';
 import {
   ArrowRight,
   Home as HomeIcon,
@@ -13,7 +14,53 @@ import SolarCalculator from '@/components/SolarCalculator';
 import TestimonialsSection from '@/components/TestimonialsSection';
 import FaqAccordion from '@/components/FaqAccordion';
 import Reveal from '@/components/Reveal';
+import JsonLd from '@/components/JsonLd';
 import { projectsData } from '@/data/siteData';
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: '/',
+  },
+};
+
+const homeFaqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'How long does a residential or commercial solar installation take?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Physical installation for a typical residential rooftop (3 kW – 10 kW) takes 2 to 3 days. Complete MGVCL net-metering and inspection usually completes within 2 to 4 weeks depending on DISCOM scheduling.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Will drilling into my terrace cause water leakage during monsoon?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. For RCC terraces we use chemical anchoring with waterproof epoxy sealing, or elevated hot-dip galvanized structures. For industrial metal sheds, we use non-penetrating standing-seam clamps with zero roof drilling.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How does the PM Surya Ghar subsidy work?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Residential consumers receive ₹30,000/kW up to 2 kW and ₹18,000 for the 3rd kW (capped at ₹78,000 for 3 kW and above). Once net-metering is commissioned, the subsidy is credited directly to your bank account via DBT.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What maintenance is required after installation?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Solar systems have no moving parts and require minimal upkeep—primarily periodic water cleaning of panels to remove dust and checking inverter generation on the mobile app. We also provide up to 5 years of local service support.',
+      },
+    },
+  ],
+};
 
 const serviceCards = [
   {
@@ -88,6 +135,7 @@ export default function Home() {
 
   return (
     <>
+      <JsonLd data={homeFaqSchema} />
       {/* Full-Bleed Minimal Hero */}
       <section className="relative min-h-[92vh] flex flex-col justify-between pt-28 pb-10 overflow-hidden bg-[var(--color-brand-navy)]">
         <Image

@@ -3,8 +3,11 @@ import type { Metadata } from 'next';
 import { companyInfo } from '@/data/siteData';
 
 export const metadata: Metadata = {
-  title: `Privacy Policy | ${companyInfo.name}`,
+  title: 'Privacy Policy',
   description: `Privacy Policy for ${companyInfo.name}, Anand, Gujarat.`,
+  alternates: {
+    canonical: '/privacy-policy',
+  },
 };
 
 export default function PrivacyPolicyPage() {

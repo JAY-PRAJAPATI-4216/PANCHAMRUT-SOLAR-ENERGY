@@ -6,6 +6,7 @@ import type { Metadata } from 'next';
 import { ArrowLeft, ArrowRight, MapPin, Calendar, Zap, Leaf } from 'lucide-react';
 import { projectsData, companyInfo } from '@/data/siteData';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import Breadcrumbs from '@/components/Breadcrumbs';
 
 export function generateStaticParams() {
   return projectsData.map((project) => ({ slug: project.slug }));
@@ -20,8 +21,17 @@ export async function generateMetadata({
   const project = projectsData.find((p) => p.slug === slug);
   if (!project) return { title: 'Project Not Found' };
   return {
-    title: `${project.title} | ${companyInfo.name}`,
+    title: `${project.title} (${project.location})`,
     description: project.summary,
+    alternates: {
+      canonical: `/projects/${project.slug}`,
+    },
+    openGraph: {
+      title: `${project.title} | ${companyInfo.name}`,
+      description: project.summary,
+      url: `/projects/${project.slug}`,
+      images: [{ url: project.image, alt: project.title }],
+    },
   };
 }
 
@@ -42,9 +52,16 @@ export default async function ProjectDetailPage({
   return (
     <div className="bg-slate-50/50 py-12 lg:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Breadcrumbs
+          items={[
+            { label: 'Home', href: '/' },
+            { label: 'Projects', href: '/projects' },
+            { label: project.title },
+          ]}
+        />
         <Link
           href="/projects"
-          className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-[var(--color-brand-navy)] mb-8 transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-[var(--color-brand-navy)] mb-6 transition-colors"
         >
           <ArrowLeft className="h-4 w-4" /> Back to All Projects
         </Link>

@@ -6,6 +6,8 @@ import type { Metadata } from 'next';
 import { ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck, Clock, Zap } from 'lucide-react';
 import { servicesData, companyInfo } from '@/data/siteData';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import Breadcrumbs from '@/components/Breadcrumbs';
+import JsonLd from '@/components/JsonLd';
 
 export function generateStaticParams() {
   return servicesData.map((service) => ({ slug: service.slug }));
@@ -20,8 +22,17 @@ export async function generateMetadata({
   const service = servicesData.find((s) => s.slug === slug);
   if (!service) return { title: 'Service Not Found' };
   return {
-    title: `${service.title} | ${companyInfo.name}`,
+    title: `${service.title} in Anand, Gujarat`,
     description: service.description,
+    alternates: {
+      canonical: `/services/${service.slug}`,
+    },
+    openGraph: {
+      title: `${service.title} | ${companyInfo.name}`,
+      description: service.description,
+      url: `/services/${service.slug}`,
+      images: [{ url: service.image, alt: service.title }],
+    },
   };
 }
 
@@ -39,14 +50,36 @@ export default async function ServiceDetailPage({
 
   const otherServices = servicesData.filter((s) => s.slug !== slug);
 
+  const serviceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.title,
+    description: service.description,
+    provider: {
+      '@type': 'LocalBusiness',
+      name: companyInfo.name,
+      url: 'https://panchamrutsolarenergy.com',
+    },
+    areaServed: companyInfo.serviceAreas.map((area) => `${area}, Gujarat`),
+    serviceType: service.shortTitle,
+  };
+
   return (
     <div className="bg-slate-50/50">
+      <JsonLd data={serviceSchema} />
       {/* Hero Banner */}
-      <section className="bg-gradient-to-br from-slate-50 via-white to-sky-50/50 border-b border-slate-200/80 py-14 lg:py-20">
+      <section className="bg-gradient-to-br from-slate-50 via-white to-sky-50/50 border-b border-slate-200/80 py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs
+            items={[
+              { label: 'Home', href: '/' },
+              { label: 'Services', href: '/services' },
+              { label: service.shortTitle },
+            ]}
+          />
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-[var(--color-brand-navy)] mb-8 transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-[var(--color-brand-navy)] mb-6 transition-colors"
           >
             <ArrowLeft className="h-4 w-4" /> Back to All Services
           </Link>

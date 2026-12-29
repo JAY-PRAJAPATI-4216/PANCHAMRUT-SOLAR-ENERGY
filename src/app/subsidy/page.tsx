@@ -3,13 +3,23 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { CheckCircle2, FileText, ArrowRight, Info } from 'lucide-react';
 import PageBanner from '@/components/PageBanner';
+import Breadcrumbs from '@/components/Breadcrumbs';
 import { subsidyTiers, companyInfo } from '@/data/siteData';
 import WhatsAppButton from '@/components/WhatsAppButton';
 
 export const metadata: Metadata = {
-  title: `Government Solar Subsidy (PM Surya Ghar) | ${companyInfo.name}`,
+  title: 'PM Surya Ghar Solar Subsidy in Anand, Gujarat',
   description:
-    'Learn about residential rooftop solar subsidy eligibility, tiers up to ₹78,000, and end-to-end documentation support in Anand, Gujarat.',
+    'Check residential rooftop solar subsidy tiers up to ₹78,000 under PM Surya Ghar: Muft Bijli Yojana, required documents, and MGVCL net-metering support in Anand, Gujarat.',
+  alternates: {
+    canonical: '/subsidy',
+  },
+  openGraph: {
+    title: `PM Surya Ghar Solar Subsidy | ${companyInfo.name}`,
+    description:
+      'Residential rooftop solar subsidy up to ₹78,000 with complete portal registration and MGVCL net-metering in Anand, Gujarat.',
+    url: '/subsidy',
+  },
 };
 
 export default function SubsidyPage() {
@@ -22,8 +32,9 @@ export default function SubsidyPage() {
       />
 
       {/* Subsidy Tiers */}
-      <section className="py-16">
+      <section className="py-12 lg:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Government Subsidy' }]} />
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             {subsidyTiers.map((tier, idx) => (
               <div

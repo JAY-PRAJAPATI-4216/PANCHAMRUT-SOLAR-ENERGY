@@ -3,8 +3,11 @@ import type { Metadata } from 'next';
 import { companyInfo } from '@/data/siteData';
 
 export const metadata: Metadata = {
-  title: `Terms of Service | ${companyInfo.name}`,
+  title: 'Terms of Service',
   description: `Terms of Service for ${companyInfo.name}, Anand, Gujarat.`,
+  alternates: {
+    canonical: '/terms',
+  },
 };
 
 export default function TermsPage() {
